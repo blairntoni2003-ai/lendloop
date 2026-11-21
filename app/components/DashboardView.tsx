@@ -39,19 +39,19 @@ export default function DashboardView() {
       {tab === "catalog" && tools?.map((t: any) => (
         <div key={t._id} style={{ background: "#fff", padding: 12, marginBottom: 8, display: "flex", justifyContent: "space-between" }}>
           <div><strong>{t.name}</strong><div>{t.description}</div></div>
-          <button onClick={async () => { try { await requestLoan({ toolId: t._id }); alert("Demande envoyée !"); setTab("loans"); } catch (err: any) { alert(err.message); } }}>Emprunter</button>
+          <button onClick={async () => { try { await requestLoan({ toolId: t._id, startDate: Date.now(), endDate: Date.now() + 86400000 }); alert("Demande envoyée !"); setTab("loans"); } catch (err: any) { alert(err.message); } }}>Emprunter</button>
         </div>
       ))}
       {tab === "loans" && (
         <div>
           <h4>Mes prêts reçus</h4>
-          {userLoans?.ownerLoans?.map((l: any) => (
+          {userLoans?.incomingRequests?.map((l: any) => (
             <div key={l._id} style={{ background: "#fff", padding: 10, marginBottom: 6 }}>
               Statut: {l.status} {l.status === "pending" && <button onClick={() => updateStatus({ loanId: l._id, status: "approved" })}>Accepter</button>} {l.status === "approved" && <button onClick={() => updateStatus({ loanId: l._id, status: "returned" })}>Rendu</button>}
             </div>
           ))}
           <h4>Mes emprunts</h4>
-          {userLoans?.borrowerLoans?.map((l: any) => (
+          {userLoans?.myRequests?.map((l: any) => (
             <div key={l._id} style={{ background: "#fff", padding: 10, marginBottom: 6 }}>Statut: {l.status}</div>
           ))}
         </div>

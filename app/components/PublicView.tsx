@@ -29,7 +29,6 @@ export default function PublicView() {
                                                                                                                                   {tools.map((t) => (
                                                                                                                                               <li key={t._id} className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
                                                                                                                                                             <b>{t.name}</b>
-                                                                                                                                                                          <p className="text-sm text-slate-500">{t.category} · {t.condition}</p>
                                                                                                                                                                                       </li>
                                                                                                                                                                                                 ))}
                                                                                                                                                                                                         </ul>

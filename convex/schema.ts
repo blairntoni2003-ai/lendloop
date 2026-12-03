@@ -32,6 +32,7 @@ v.literal("rejected"),
 v.literal("returned"),
 ),
 reminderSent: v.boolean(),
+    reminderSentAt: v.optional(v.number()),
 })
 .index("by_toolId", ["toolId"])
 .index("by_borrowerId", ["borrowerId"])

@@ -34,7 +34,6 @@ function cleanText(
                                                                       _id: tool._id,
                                                                             name: tool.name,
                                                                                   category: tool.category,
-                                                                                        condition: tool.condition,
                                                                                             }));
                                                                                               },
                                                                                               });

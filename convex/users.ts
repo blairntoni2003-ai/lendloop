@@ -114,4 +114,13 @@ import {
                                                                                                                                                                                                                                                     await ctx.db.patch(userId, { isTrustedLender });
                                                                                                                                                                                                                                                         return isTrustedLender;
                                                                                                                                                                                                                                                           },
-                                                                                                                                                                                                                                                          });
+                                                                                                                                                                                                                                                          });export const getUserNames = query({
+args: { userIds: v.array(v.id("users")) },
+handler: async (ctx, { userIds }) => {
+await requireUser(ctx);
+const users = await Promise.all(userIds.slice(0, 200).map((id) => ctx.db.get(id)));
+return users
+.filter((u): u is Doc<"users"> => u !== null)
+.map((u) => ({ _id: u._id, name: u.name }));
+},
+});

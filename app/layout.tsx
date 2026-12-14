@@ -12,7 +12,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
     <html lang="fr">
       <body className="bg-slate-50 text-slate-900 antialiased">
         <Providers>{props.children}</Providers>
-      </body>
+      </body>u
     </html>
   );
 }

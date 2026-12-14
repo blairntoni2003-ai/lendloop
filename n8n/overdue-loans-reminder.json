@@ -1,0 +1,18 @@
+{
+"name": "LendLoop - Rappels de retard",
+"nodes": [
+{ "parameters": { "rule": { "interval": [{ "field": "days", "daysInterval": 1, "triggerAtHour": 9 }] } }, "id": "7a2d4b10-0001-4b00-8000-000000000001", "name": "Planification quotidienne", "type": "n8n-nodes-base.scheduleTrigger", "typeVersion": 1.2, "position": [ 0, 0 ] },
+{ "parameters": { "method": "GET", "url": "={{ env.CONVEX_SITE_URL }}/overdue-loans", "sendHeaders": true, "headerParameters": { "parameters": [{ "name": "x-n8n-secret", "value": "={{ env.N8N_WEBHOOK_SECRET }}" }] }, "options": {} }, "id": "7a2d4b10-0002-4b00-8000-000000000002", "name": "Recuperer prets en retard", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": [ 240, 0 ], "retryOnFail": true, "maxTries": 3, "waitBetweenTries": 2000 },
+{ "parameters": { "fieldToSplitOut": "loans", "options": {} }, "id": "7a2d4b10-0003-4b00-8000-000000000003", "name": "Separer les prets", "type": "n8n-nodes-base.splitOut", "typeVersion": 1, "position": [ 480, 0 ] },
+{ "parameters": { "fromEmail": "lendloop@exemple.com", "toEmail": "={{ $json.borrowerEmail }}", "subject": "=Rappel LendLoop : retour de « {{ $json.toolName }} »", "text": "=Bonjour {{ json.borrowerName }},\n\nLe prêt de l'outil « {{ json.toolName }} » devait se terminer le {{ new Date($json.endDate).toLocaleDateString('fr-FR') }}.\n\nMerci de le rapporter dès que possible à son propriétaire.\n\nL'équipe LendLoop", "options": {} }, "id": "7a2d4b10-0004-4b00-8000-000000000004", "name": "Envoyer rappel", "type": "n8n-nodes-base.emailSend", "typeVersion": 2.1, "position": [ 720, 0 ], "onError": "continueErrorOutput" },
+{ "parameters": { "method": "POST", "url": "={{ $env.CONVEX_SITE_URL }}/mark-reminded", "sendHeaders": true, "headerParameters": { "parameters": [{ "name": "x-n8n-secret", "value": "={{ env.N8N_WEBHOOK_SECRET }}" }] }, "sendBody": true, "contentType": "json", "specifyBody": "keypair", "bodyParameters": { "parameters": [{ "name": "loanId", "value": "={{ ('Separer les prets').item.json.loanId }}" }] }, "options": {} }, "id": "7a2d4b10-0005-4b00-8000-000000000005", "name": "Marquer rappel envoye", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": [ 960, -60 ], "retryOnFail": true, "maxTries": 3, "waitBetweenTries": 2000 }
+],
+"connections": {
+"Planification quotidienne": { "main": [[{ "node": "Recuperer prets en retard", "type": "main", "index": 0 }]] },
+"Recuperer prets en retard": { "main": [[{ "node": "Separer les prets", "type": "main", "index": 0 }]] },
+"Separer les prets": { "main": [[{ "node": "Envoyer rappel", "type": "main", "index": 0 }]] },
+"Envoyer rappel": { "main": [[{ "node": "Marquer rappel envoye", "type": "main", "index": 0 }], []] }
+},
+"active": false,
+"settings": { "executionOrder": "v1" }
+}

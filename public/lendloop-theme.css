@@ -1,0 +1,73 @@
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --border: #e2e8f0;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(circle at top right, #e0e7ff 0%, var(--bg) 48%);
+  color: var(--ink);
+  line-height: 1.5;
+  padding: 24px 16px 64px;
+}
+
+main, .container, #root > div {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+h1, .hero-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0 0 12px;
+  font-weight: 800;
+}
+
+h1 + p, .hero-subtitle {
+  color: var(--muted);
+  font-size: 1.08rem;
+  max-width: 56ch;
+  margin: 0 0 24px;
+}
+
+button, .btn, [role="button"], a[class*="btn"] {
+  appearance: none;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), #2563eb);
+  color: #fff !important;
+  font-weight: 600;
+  padding: 12px 20px;
+  box-shadow: 0 10px 24px -10px rgba(29, 78, 216, 0.65);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+}
+
+button:hover, .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -10px rgba(29, 78, 216, 0.75);
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 32px 0 14px;
+  font-weight: 700;
+}
+
+.card, [class*="card"], .tool-item, li:has(strong) {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}

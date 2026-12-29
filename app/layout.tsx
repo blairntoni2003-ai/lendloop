@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "../public/lendloop-theme.css";
 import { Providers } from "./providers";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
     <html lang="fr">
       <body className="bg-slate-50 text-slate-900 antialiased">
         <Providers>{props.children}</Providers>
-      </body>u
+      </body>
     </html>
   );
 }
